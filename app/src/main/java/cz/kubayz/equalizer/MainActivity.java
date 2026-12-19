@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.content.res.ColorStateList;
 import android.media.audiofx.Equalizer;
 import android.os.Build;
 import android.os.Bundle;
@@ -43,15 +45,19 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(40, 50, 40, 50);
-        root.setBackgroundColor(Color.BLACK);
+        GradientDrawable background = new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Color.rgb(45, 0, 8), Color.BLACK, Color.rgb(10, 10, 18)});
+        root.setBackground(background);
         scroll.addView(root);
 
-        TextView title = text("BassBoost EQ", 32, Color.WHITE);
+        TextView title = text("BassBoost EQ", 38, Color.WHITE);
         title.setGravity(Gravity.CENTER);
         root.addView(title);
 
         TextView info = text("Posouvej pásma a zvuk se změní hned. Nech aplikaci zapnutou na pozadí.", 16, Color.LTGRAY);
         info.setGravity(Gravity.CENTER);
+        info.setText("Basy, prostor a čistý zvuk. Posouvej pásma a změnu uslyšíš hned.");
         root.addView(info);
 
         Button start = button("Zapnout BassBoost EQ");
@@ -108,6 +114,8 @@ public class MainActivity extends Activity {
             bandsLayout.addView(text(hz + " Hz", 18, Color.WHITE));
 
             SeekBar bar = new SeekBar(this);
+            bar.setProgressTintList(ColorStateList.valueOf(Color.rgb(229, 9, 20)));
+            bar.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
             bar.setMax(maxLevel - minLevel);
             bar.setProgress(prefs.getInt("band" + band, 0) - minLevel);
             bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -131,6 +139,8 @@ public class MainActivity extends Activity {
 
     private SeekBar strengthBar(String key) {
         SeekBar bar = new SeekBar(this);
+            bar.setProgressTintList(ColorStateList.valueOf(Color.rgb(229, 9, 20)));
+            bar.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
         bar.setMax(1000);
         bar.setProgress(prefs.getInt(key, 0));
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -177,6 +187,8 @@ public class MainActivity extends Activity {
         view.setText(label);
         view.setTextColor(Color.WHITE);
         view.setTextSize(18);
+        view.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
+        view.setTrackTintList(ColorStateList.valueOf(Color.rgb(229, 9, 20)));
         view.setChecked(prefs.getBoolean(key, true));
         view.setOnCheckedChangeListener((buttonView, isChecked) -> {
             prefs.edit().putBoolean(key, isChecked).apply();
@@ -213,7 +225,18 @@ public class MainActivity extends Activity {
         Button button = new Button(this);
         button.setText(value);
         button.setTextColor(Color.WHITE);
-        button.setBackgroundColor(Color.rgb(180, 0, 0));
+        button.setTextSize(16);
+        button.setAllCaps(false);
+        GradientDrawable shape = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Color.rgb(229, 9, 20), Color.rgb(120, 0, 40)});
+        shape.setCornerRadius(36);
+        button.setBackground(shape);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.setMargins(6, 10, 6, 10);
+        button.setLayoutParams(params);
         return button;
     }
 
